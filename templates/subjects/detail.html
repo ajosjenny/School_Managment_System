@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm mt-4">
+    <div class="card-header text-center pt-4 border-0">
+        <h4 class="mb-0">Subject Details</h4>
+    </div>
+    <div class="card-body p-4 text-center">
+        <h5 class="card-title">{{ subject.name }} ({{ subject.code }})</h5>
+        <hr>
+        <p><strong>Description:</strong> {{ subject.description }}</p>
+        <p><strong>Units:</strong> {{ subject.units }}</p>
+        <p><strong>Teacher:</strong> {{ subject.teacher }}</p>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'subject_edit' subject.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'subject_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

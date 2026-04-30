@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm mt-4">
+    <div class="card-header text-center pt-4 border-0">
+        <h4 class="mb-0">Enrollment Details</h4>
+    </div>
+    <div class="card-body p-4 text-center">
+        <h5 class="card-title">{{ enrollment.student }} - {{ enrollment.subject }}</h5>
+        <hr>
+        <p><strong>Status:</strong> <span class="badge bg-secondary">{{ enrollment.status }}</span></p>
+        <p><strong>Grade:</strong> {{ enrollment.grade|default_if_none:"Not graded yet" }}</p>
+        <p><strong>Date Enrolled:</strong> {{ enrollment.date_enrolled }}</p>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'enrollment_edit' enrollment.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'enrollment_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

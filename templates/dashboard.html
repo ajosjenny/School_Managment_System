@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+            <div>
+                <h1 class="mb-2 dashboard-title">SCHOOL SYSTEM</h1>
+                <p class="text-secondary">Quick overview of students, subjects, and enrollments.</p>
+            </div>
+            <div>
+                <a href="/students/new/" class="btn btn-primary">Add Student</a>
+                <a href="/subjects/new/" class="btn btn-outline-primary ms-2">Add Subject</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5 class="mb-3">Students</h5>
+            <p class="display-6 mb-0">{{ student_count }}</p>
+            <p class="text-secondary mt-2">Total registered students</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5 class="mb-3">Subjects</h5>
+            <p class="display-6 mb-0">{{ subject_count }}</p>
+            <p class="text-secondary mt-2">Active subjects offered</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5 class="mb-3">Enrollments</h5>
+            <p class="display-6 mb-0">{{ enrollment_count }}</p>
+            <p class="text-secondary mt-2">Total student enrollments</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 mb-0">Recent Enrollments</h3>
+                <a href="/enrollments/" class="btn btn-sm btn-outline-secondary">View all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enrollment in recent_enrollments %}
+                        <tr>
+                            <td>{{ enrollment.student }}</td>
+                            <td>{{ enrollment.subject }}</td>
+                            <td>{{ enrollment.status }}</td>
+                            <td>{% if enrollment.grade %}{{ enrollment.grade }}{% else %}-{% endif %}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-secondary">No enrollments yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

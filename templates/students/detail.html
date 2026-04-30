@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm mt-4">
+    <div class="card-header text-center pt-4 border-0">
+        <h4 class="mb-0">Student Details</h4>
+    </div>
+    <div class="card-body p-4 text-center">
+        <h5 class="card-title">{{ student.first_name }} {{ student.last_name }}</h5>
+        <hr>
+        <p><strong>Email:</strong> {{ student.email }}</p>
+        <p><strong>Age:</strong> {{ student.age }}</p>
+        <p><strong>Address:</strong> {{ student.address }}</p>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'student_edit' student.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'student_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}
